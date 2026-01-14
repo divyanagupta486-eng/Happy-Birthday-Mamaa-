@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Mama 💙</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* BODY & BACKGROUND */
+body {
+    margin: 0;
+    font-family: 'Comic Sans MS', cursive;
+    background: linear-gradient(270deg,#b3daff,#cce6ff,#99ccff,#e6f2ff);
+    background-size: 600% 600%;
+    animation: aurora 18s ease infinite;
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+@keyframes aurora {
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+
+/* TITLE */
+h1 {
+    font-size: calc(2.2rem + 2vw);
+    margin-top: 20px;
+    text-shadow: 0 0 20px #fff;
+    animation: heartbeat 2s infinite;
+}
+@keyframes heartbeat {0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+
+/* SECTION */
+.section {
+    width: 90%;
+    max-width: 600px;
+    margin: 25px auto;
+    background: rgba(255,255,255,0.15);
+    padding: 20px;
+    border-radius: 25px;
+    box-shadow: 0 0 35px rgba(255,255,255,0.25);
+    font-size: calc(0.9rem + 0.3vw);
+}
+
+/* CAKE */
+.cake {
+    width: 90%;
+    max-width: 360px;
+    margin: 80px auto 20px;
+    position: relative;
+}
+.layer {
+    height: calc(40px + 1vw);
+    border-radius: 18px;
+    margin: 5px 0;
+}
+.layer1{background:#d9ecff}
+.layer2{background:#99ccff}
+.layer3{background:#66b2ff}
+
+/* NUMBER CANDLES */
+.number {
+    position:absolute;
+    top: calc(-80px - 1vw);
+    width: calc(50px + 1vw);
+    height: calc(80px + 1vw);
+}
+.stick {position:absolute;background:white;border-radius:6px;}
+.flame {
+    width:10px;height:10px;
+    background:#e6f2ff;border-radius:50%;
+    position:absolute;top:-12px;left:50%;
+    transform:translateX(-50%);
+    animation:flicker .3s infinite alternate;
+}
+@keyframes flicker {to{transform:translateX(-50%) scale(1.6)}}
+
+/* NUMBER 4 */
+.four .v1{width:10px;height:100%;left:30%}
+.four .h{width:60%;height:10px;top:40%}
+.four .v2{width:10px;height:50%;right:0;top:45%}
+/* NUMBER 2 */
+.two .top{width:60%;height:10px}
+.two .diag{width:10px;height:50%;right:0;top:10%}
+.two .bottom{width:60%;height:10px;bottom:0}
+
+/* BUTTONS */
+button {
+    padding:12px 28px;
+    border:none;
+    border-radius:35px;
+    background:linear-gradient(135deg,#99ccff,#66b2ff);
+    color:white;
+    font-size:1em;
+    cursor:pointer;
+    margin:10px;
+    box-shadow:0 0 25px #fff;
+}
+button:hover{transform:scale(1.05)}
+
+/* HIDDEN MESSAGE */
+.hidden {display:none;font-size:1.2em;margin-top:20px;}
+
+/* FLOATING MAGIC */
+.magic {
+    position:fixed;bottom:-20px;
+    animation:floatUp 8s linear infinite;
+    pointer-events:none;
+    font-size: calc(1rem + 1vw);
+}
+@keyframes floatUp {to{transform:translateY(-130vh);opacity:0}}
+
+/* SHOOTING STARS */
+.shoot {
+    position:fixed;top:15%;left:-20%;
+    animation:shoot 3s linear infinite;
+    font-size: calc(1rem + 0.5vw);
+}
+@keyframes shoot {to{transform:translate(150vw,60vh);opacity:0}}
+
+/* CONFETTI */
+.confetti {
+    position:fixed;top:-10px;
+    animation:fall 6s linear infinite;
+    font-size: calc(0.8rem + 0.5vw);
+}
+@keyframes fall {to{transform:translateY(120vh) rotate(360deg)}}
+
+/* BALLOONS */
+.balloon {
+    font-size: calc(1.8rem + 0.5vw);
+    cursor:pointer;
+    animation:bounce 2s infinite;
+}
+@keyframes bounce {50%{transform:translateY(-18px)}}
+
+/* CLICK SPARKLE */
+.sparkle {
+    position:fixed;pointer-events:none;
+    animation:fade 1s forwards;
+    font-size: calc(1rem + 0.5vw);
+}
+@keyframes fade {to{opacity:0;transform:scale(2)}}
+
+/* SECRET MESSAGE POPUP */
+.secret {
+    position:fixed;top:40%;left:50%;
+    transform:translate(-50%,-50%);
+    background:rgba(102,178,255,0.95);
+    padding:calc(20px + 1vw) calc(40px + 2vw);
+    border-radius:30px;
+    font-size:calc(1.5rem + 1vw);
+    color:white;text-align:center;
+    box-shadow:0 0 40px #66b2ff;
+    z-index:9999;
+}
+
+/* HIDDEN GALAXY */
+.galaxy {
+    position: absolute;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle at center, #99ccff 0%, rgba(0,0,0,0) 70%);
+    top: 50%; left:50%;
+    transform: translate(-50%, -50%) rotate(0deg);
+    pointer-events: none;
+    z-index: 1;
+    animation: rotateGalaxy 8s linear infinite;
+    opacity: 0;
+    transition: opacity 0.5s;
+}
+@keyframes rotateGalaxy {
+    from {transform: translate(-50%, -50%) rotate(0deg);}
+    to {transform: translate(-50%, -50%) rotate(360deg);}
+}
+.galaxy span {
+    position: absolute;
+    color: #e6f2ff;
+    font-size: 8px;
+    animation: twinkle 1.5s infinite alternate;
+}
+@keyframes twinkle {from {opacity:0.2; transform: scale(0.8);} to {opacity:1; transform: scale(1.2);}}
+</style>
+</head>
+
+<body>
+
+<h1>💙 Happy 42nd Birthday Mama 💙</h1>
+
+<div class="section" id="typing"></div>
+
+<div class="cake">
+    <div class="number four" style="left:15%">
+        <div class="stick v1"></div>
+        <div class="stick h"></div>
+        <div class="stick v2"></div>
+        <div class="flame"></div>
+    </div>
+    <div class="number two" style="right:15%">
+        <div class="stick top"></div>
+        <div class="stick diag"></div>
+        <div class="stick bottom"></div>
+        <div class="flame"></div>
+    </div>
+    <div class="layer layer3"></div>
+    <div class="layer layer2"></div>
+    <div class="layer layer1"></div>
+</div>
+
+<button onclick="celebrate()">🎂 Blow the Candles</button>
+
+<div class="hidden" id="final">
+🌌✨ MAKE A WISH MAMA ✨🌌<br>
+The universe celebrates you today 💙
+</div>
+
+<div class="section">
+<h2>💙 Things I Love About You 💙</h2>
+<p>⭐ Your unconditional love</p>
+<p>⭐ Your calming presence</p>
+<p>⭐ Your endless sacrifices</p>
+<p>⭐ Your strength even on hard days</p>
+<p>⭐ The way you make everything feel okay</p>
+<p>⭐ The way you love me</p>
+</div>
+
+<div class="section">
+<h2>🎈 Blue Balloons 🎈</h2>
+<span class="balloon" onclick="this.innerHTML='💥'">🎈</span>
+<span class="balloon" onclick="this.innerHTML='💥'">🎈</span>
+<span class="balloon" onclick="this.innerHTML='💥'">🎈</span>
+<span class="balloon" onclick="this.innerHTML='💥'">🎈</span>
+</div>
+
+<footer style="margin:40px; font-size:calc(0.9rem + 0.3vw)">
+Made with a whole universe of love for Mama 💙🌌
+</footer>
+
+<script>
+/* Typing effect */
+const text="Dear Mama 💙 You are my universe, my safe place, and my forever love. Today the stars shine just for you.";
+let i=0;
+(function type(){ if(i<text.length){ typing.innerHTML+=text.charAt(i++); setTimeout(type,45); }})();
+
+/* Celebrate button */
+function celebrate(){document.querySelectorAll('.flame').forEach(f=>f.style.display='none'); final.style.display='block'; confetti();}
+
+/* Floating magic */
+setInterval(()=>{
+ const m=document.createElement("div");
+ m.className="magic";
+ m.innerText=["💙","⭐","✨","❄️","🌟"][Math.floor(Math.random()*5)];
+ m.style.left=Math.random()*100+"vw";
+ document.body.appendChild(m);
+ setTimeout(()=>m.remove(),8000);
+},300);
+
+/* Shooting stars */
+setInterval(()=>{
+ const s=document.createElement("div");
+ s.className="shoot";
+ s.innerText="🌠";
+ document.body.appendChild(s);
+ setTimeout(()=>s.remove(),3000);
+},3500);
+
+/* Confetti */
+function confetti(){
+ for(let i=0;i<70;i++){
+  const c=document.createElement("div");
+  c.className="confetti";
+  c.innerText=["❄️","✨","💙"][Math.floor(Math.random()*3)];
+  c.style.left=Math.random()*100+"vw";
+  c.style.fontSize=Math.random()*18+10+"px";
+  document.body.appendChild(c);
+  setTimeout(()=>c.remove(),6000);
+ }
+}
+
+/* Click sparkle */
+document.addEventListener("click",e=>{
+ const s=document.createElement("div");
+ s.className="sparkle";
+ s.innerText="✨";
+ s.style.left=e.clientX+"px";
+ s.style.top=e.clientY+"px";
+ document.body.appendChild(s);
+ setTimeout(()=>s.remove(),1000);
+});
+
+/* SECRET MESSAGES ON CAKE CLICK */
+const secretMessages=[
+ "💖 I LOVE YOU, MAMA! 💖",
+ "🌟 You are my everything! 🌟",
+ "💙 Forever grateful for you 💙",
+ "✨ You make life magical ✨",
+ "💫 My universe 💫"
+];
+const cakeDiv=document.querySelector(".cake");
+cakeDiv.addEventListener("click",()=>{
+ const msg = secretMessages[Math.floor(Math.random()*secretMessages.length)];
+ const secret=document.createElement("div");
+ secret.className="secret";
+ secret.innerHTML=msg;
+ document.body.appendChild(secret);
+ for(let i=0;i<50;i++){
+  const sp=document.createElement("div");
+  sp.className="sparkle";
+  sp.innerText="✨";
+  sp.style.left=(50+Math.random()*20-10)+"%";
+  sp.style.top=(40+Math.random()*10-5)+"%";
+  document.body.appendChild(sp);
+  setTimeout(()=>sp.remove(),1500);
+ }
+ setTimeout(()=>secret.remove(),4000);
+});
+
+/* SECRET GALAXY APPEARS WHEN CLICKING BOTTOM-RIGHT */
+document.addEventListener("click", e => {
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    if(e.clientX > vw*0.85 && e.clientY > vh*0.85){
+        const galaxy = document.createElement("div");
+        galaxy.className="galaxy";
+        for(let i=0;i<30;i++){
+            const star=document.createElement("span");
+            star.innerText="⭐";
+            star.style.left = Math.random()*100 + "%";
+            star.style.top = Math.random()*100 + "%";
+            star.style.fontSize = (Math.random()*6+4) + "px";
+            star.style.animationDuration = (Math.random()*1.5+1) + "s";
+            galaxy.appendChild(star);
+        }
+        document.body.appendChild(galaxy);
+        setTimeout(()=>{galaxy.style.opacity=1;},50);
+        setTimeout(()=>{galaxy.remove();},6000);
+    }
+});
+</script>
+
+</body>
+</html>
+
